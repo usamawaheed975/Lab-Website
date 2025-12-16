@@ -1,0 +1,31 @@
+import type React from "react"
+import type { Metadata } from "next"
+import { Inter } from "next/font/google"
+import "./globals.css"
+import Navbar from "@/components/navbar"
+import Footer from "@/components/footer"
+
+const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] })
+
+export const metadata: Metadata = {
+  title: "DMCI Lab - Discrete Mathematics and Computation Intelligence Laboratory",
+  description:
+    "Advancing the frontiers of mathematical computation through innovative research in graph theory, machine learning, optimization, and financial mathematics.",
+    generator: 'v0.app'
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
